@@ -153,21 +153,21 @@ const ModalContent = () => {
   const endAngle = (progress / 100) * 360;
 
   // Check if current step is valid for button
-  const isStepValid = () => {
-    const formValues = getValues();
-    switch (step) {
-      case 1:
-        return !!(formValues.firstName && formValues.lastName);
-      case 2:
-        return !!formValues.gender;
-      case 3:
-        return !!(formValues.dateOfBirth && formValues.timeOfBirth && formValues.placeOfBirth);
-      case 4:
-        return !!(formValues.intents && formValues.intents.length > 0);
-      default:
-        return true;
-    }
-  };
+  // const isStepValid = () => {
+  //   const formValues = getValues();
+  //   switch (step) {
+  //     case 1:
+  //       return !!(formValues.firstName && formValues.lastName);
+  //     case 2:
+  //       return !!formValues.gender;
+  //     case 3:
+  //       return !!(formValues.dateOfBirth && formValues.timeOfBirth && formValues.placeOfBirth);
+  //     case 4:
+  //       return !!(formValues.intents && formValues.intents.length > 0);
+  //     default:
+  //       return true;
+  //   }
+  // };
 
   return (
     <div
@@ -229,7 +229,8 @@ const ModalContent = () => {
                 className="w-full"
                 onClick={handleNextStep}
                 isLoading={isSubmitting}
-                isDisabled={isSubmitting || !isStepValid()}
+                isDisabled={isSubmitting}
+                // isDisabled={isSubmitting || !isStepValid()}
               />
             ) : (
               <Button
