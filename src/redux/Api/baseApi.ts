@@ -90,6 +90,7 @@ export const baseApi = createApi({
     "consultationChat",
     "subscription",
     "notification",
+    "query",
   ],
   endpoints: () => ({}),
 });

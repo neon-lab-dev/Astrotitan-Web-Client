@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useRef } from "react";
-import { BsChatRightDots } from "react-icons/bs";
+import { BsChatRightDots, BsQuestionCircle } from "react-icons/bs";
 import { FaCrown, FaUserEdit } from "react-icons/fa";
 import { HiPencil } from "react-icons/hi";
 import {
@@ -63,6 +63,11 @@ const ProfileTab = () => {
       path: "/dashboard/user/account-settings",
       label: "Account Settings",
       icon: <IoSettingsOutline />,
+    },
+    {
+      path: "/dashboard/user/raise-query",
+      label: "Raise a Query",
+      icon: <BsQuestionCircle />,
     },
   ];
 
