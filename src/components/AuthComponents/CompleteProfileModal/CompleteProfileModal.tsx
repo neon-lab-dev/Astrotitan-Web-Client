@@ -79,16 +79,16 @@ const ModalContent = () => {
     const formData = getValues();
     
     // Check if all required fields are filled
-    const requiredFields = ["firstName", "lastName", "gender", "dateOfBirth", "timeOfBirth", "placeOfBirth", "intents"];
-    const allFieldsFilled = requiredFields.every(field => {
-      const value = formData[field as keyof typeof formData];
-      return value !== undefined && value !== null && value !== "";
-    });
+    // const requiredFields = ["firstName", "lastName", "gender", "dateOfBirth", "timeOfBirth", "placeOfBirth", "intents"];
+    // const allFieldsFilled = requiredFields.every(field => {
+    //   const value = formData[field as keyof typeof formData];
+    //   return value !== undefined && value !== null && value !== "";
+    // });
 
-    if (!allFieldsFilled) {
-      toast.error("Please fill in all required fields before submitting");
-      return;
-    }
+    // if (!allFieldsFilled) {
+    //   toast.error("Please fill in all required fields before submitting");
+    //   return;
+    // }
 
     setIsSubmitting(true);
 
