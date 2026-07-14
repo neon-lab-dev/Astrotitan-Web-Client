@@ -1,5 +1,6 @@
 import {
   IoCalendarOutline,
+  IoCall,
   IoChatbubblesOutline,
   IoHourglassOutline,
 } from "react-icons/io5";
@@ -10,7 +11,14 @@ import { useDispatch } from "react-redux";
 import { setSelectedConsultation } from "../../../redux/Features/Consultation/consultationChatSlice";
 import Button from "../../Reusable/Button/Button";
 
-const SessionHistoryCard = ({ booking }: { booking: TConsultation }) => {
+const SessionHistoryCard = ({
+  booking,
+  onStartCall,
+}: {
+  booking: TConsultation;
+  onStartCall: (consultationId: string, receiverId: string, receiverName: string) => void;
+}) => {
+  console.log(booking);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -42,9 +50,7 @@ const SessionHistoryCard = ({ booking }: { booking: TConsultation }) => {
     );
 
     // Navigate to chat page
-    navigate(
-      `/dashboard/user/chat/${booking?._id}`,
-    );
+    navigate(`/dashboard/user/chat/${booking?._id}`);
   };
 
   const getStatusStyles = (status: string) => {
@@ -136,13 +142,23 @@ const SessionHistoryCard = ({ booking }: { booking: TConsultation }) => {
         {/* Actions Side */}
         <div className="flex md:flex-col gap-2 md:border-l md:border-neutral-20 md:pl-5 min-w-37">
           {/* Accepted - Show Chat Now */}
-          {booking?.status === "accepted" && (
+          {booking?.status === "accepted" && booking?.method === "chat" && (
             <button
               onClick={handleChatNow}
               className="w-full flex items-center justify-center gap-2 px-5 py-3 bg-primary-5 text-white rounded-xl text-sm font-bold transition-all shadow-lg shadow-primary-5/20 hover:bg-primary-10 active:scale-95"
             >
               <IoChatbubblesOutline size={18} />
               Chat Now
+            </button>
+          )}
+          {/* Accepted - Show Call Now */}
+          {booking?.status === "accepted" && booking?.method === "call" && (
+            <button
+              onClick={() => onStartCall(booking?._id, booking?.astrologer?._id, booking?.astrologer?.displayName )}
+              className="w-full flex items-center justify-center gap-2 px-5 py-3 bg-primary-5 text-white rounded-xl text-sm font-bold transition-all shadow-lg shadow-primary-5/20 hover:bg-primary-10 active:scale-95"
+            >
+              <IoCall size={18} />
+              Call Now
             </button>
           )}
 
