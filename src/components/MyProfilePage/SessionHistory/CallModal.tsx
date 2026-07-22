@@ -262,9 +262,6 @@ const CallModal = ({
             <FaPhoneSlash size={18} />
             End Call
           </button>
-
-          {/* Free Call Info */}
-          <p className="text-xs text-neutral-35 mt-2">free call includes instant service.</p>
         </div>
       );
     }
