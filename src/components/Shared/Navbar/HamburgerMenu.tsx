@@ -2,7 +2,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { ICONS } from "../../../assets";
 import { useEffect, useState, useRef } from "react";
-import { navLinks } from "./navlinks";
 import { RxCross2 } from "react-icons/rx"; // Added hamburger icon
 import { IoChevronDown } from "react-icons/io5";
 import { FaStar, FaGem, FaComments } from "react-icons/fa";
@@ -12,6 +11,20 @@ import { useSelector } from "react-redux";
 import { useCurrentUser } from "../../../redux/Features/Auth/authSlice";
 
 const HamburgerMenu = () => {
+  const navLinks = [
+    {
+        label: "Home",
+        path: "/",
+    },
+    {
+        label: "About Us",
+        path: "/about-us",
+    },
+    {
+        label: "Blogs",
+        path: "/blogs",
+    },
+];
   const user = useSelector(useCurrentUser);
   const location = useLocation();
   const [isHamburgerOpen, setIsHamburgerOpen] = useState(false);

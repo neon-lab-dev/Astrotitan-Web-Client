@@ -1,9 +1,9 @@
 import { MdVerified } from "react-icons/md";
 import type { TAstrologer } from "../../../types/astrologer.type";
-import BookAstrologerModal from "../../AstrologerPage/BookAstrologerModal/BookAstrologerModal";
 import { useState } from "react";
 import SubscriptionWarningModal from "../../AstrologerPage/SubscriptionWarningModal/SubscriptionWarningModal";
 import { useGetMeQuery } from "../../../redux/Features/User/userApi";
+import { Link } from "react-router-dom";
 
 const AstrologerProfileInfo = ({
   data,
@@ -12,7 +12,6 @@ const AstrologerProfileInfo = ({
   data: Partial<TAstrologer>;
   renderStars: (rating: number) => React.ReactNode;
 }) => {
-  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [isSubscriptionWarningModalOpen, setIsSubscriptionWarningModalOpen] =
     useState<boolean>(false);
 
@@ -29,14 +28,6 @@ const AstrologerProfileInfo = ({
     profilePicture,
     rating,
   } = data;
-
-  const handleOpenBookingModal = () => {
-    if (profile?.isPremiumUser) {
-      setIsModalOpen(true);
-    } else {
-      setIsSubscriptionWarningModalOpen(true);
-    }
-  };
   return (
     <>
       <div className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100">
@@ -81,12 +72,12 @@ const AstrologerProfileInfo = ({
             </div>
           </div>
 
-          <button
-            onClick={handleOpenBookingModal}
+          <Link
+                to={`/book-call/${_id}`}
             className="flex items-center justify-center gap-2 px-5 py-2 text-sm font-medium text-white bg-primary-5 rounded-lg hover:bg-primary-10] transition-colors shadow-sm h-fit"
           >
             Consult Now
-          </button>
+          </Link>
         </div>
 
         <div className="mt-10">
@@ -98,11 +89,6 @@ const AstrologerProfileInfo = ({
       <SubscriptionWarningModal
         isSubscriptionWarningModalOpen={isSubscriptionWarningModalOpen}
         setIsSubscriptionWarningModalOpen={setIsSubscriptionWarningModalOpen}
-      />
-      <BookAstrologerModal
-        isModalOpen={isModalOpen}
-        setIsModalOpen={setIsModalOpen}
-        astrologerId={_id as string}
       />
     </>
   );

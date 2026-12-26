@@ -1,115 +1,158 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import Container from "../../components/Reusable/Container/Container";
 
 const RefundPolicy = () => {
   const sections = [
     {
-      title: "1. Consultation Fees",
-      content:
-        "All consultation fees are clearly displayed before booking. By scheduling a consultation, you agree to pay the stated fee for the selected service.",
-    },
-    {
-      title: "2. No Refund After Session Starts",
+      title: "1. All sales are final",
       content: [
-        "Once an astrological consultation session has started, fees become non-refundable.",
-        "This applies regardless of whether the full session duration was utilized.",
-        "No partial refunds will be issued for unused time within a session.",
+        {
+          type: "p",
+          text: "Many of our products are natural, sacred, energised or made to order, and cannot be resold once they leave us. For this reason, we do not accept returns or exchanges, and we do not issue refunds, for any product, except in the cases described in Section 2.",
+        },
+        {
+          type: "p",
+          text: "This includes, for example, change of mind, ordering the wrong size or weight, the product not meeting personal expectations, or natural variations in colour, shape, size or texture compared with website images.",
+        },
       ],
     },
     {
-      title: "3. Cancellation by User",
+      title: "2. The only exceptions: damaged, wrong or missing items",
       content: [
-        "Full refund available if cancelled 24 hours before scheduled session.",
-        "50% refund available if cancelled within 12-24 hours of scheduled session.",
-        "No refund for cancellations within 12 hours of scheduled session.",
-        "Cancellations must be made through your account dashboard.",
+        {
+          type: "p",
+          text: "We will replace or refund a product only if it arrived damaged, you received the wrong product, or an item you ordered was missing from the package, and only if you can prove this with an unboxing video that meets all of these conditions:",
+        },
+        {
+          type: "list",
+          style: "numbered",
+          items: [
+            "One continuous, unedited recording from start to finish, with no cuts, pauses or edits.",
+            "It begins with the sealed, unopened package, clearly showing the shipping label with your name and order number, and all sides of the package.",
+            "It shows the package being opened and the product being taken out on camera.",
+            "The damage, wrong product or missing item is clearly visible in the video.",
+            "The video is shared with us within 2 days of delivery, as shown in the courier's tracking record.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Requests without a video, with a video that doesn't meet these conditions, or received after 2 days will not be accepted.",
+        },
       ],
     },
     {
-      title: "4. Cancellation by Astrologer",
+      title: "3. How to report a damaged, wrong or missing item",
       content: [
-        "If an astrologer cancels a session, you will receive a full refund automatically.",
-        "You will be notified via email and can reschedule with another astrologer.",
-        "Refunds typically process within 3-5 business days.",
+        {
+          type: "list",
+          style: "numbered",
+          items: [
+            "Email the unboxing video and your order number to [support@yourwebsite.com] or send it on WhatsApp to [+91-XXXXXXXXXX] within [7 days] of delivery.",
+            "Keep the product, all packaging, the invoice and any certificate safely until we finish reviewing your claim.",
+            "We will review the video within [2] business days and let you know our decision.",
+            "If approved, we will arrange a pickup of the damaged or wrong product [at no cost to you], or tell you how to send it back.",
+          ],
+        },
       ],
     },
     {
-      title: "5. Technical Issues",
+      title: "4. Replacement or refund",
       content: [
-        "If technical issues on our platform prevent your session from occurring, you will receive a full refund.",
-        "Please ensure you have a stable internet connection before starting.",
-        "Issues on the user's end (internet, device, etc.) do not qualify for refunds.",
+        {
+          type: "p",
+          text: "Once we approve your claim (and, for damaged or wrong items, receive the product back), we will, [at your choice / at our discretion]:",
+        },
+        {
+          type: "list",
+          style: "bullet",
+          items: [
+            "Send a replacement of the damaged product, the correct product you ordered, or the missing item, subject to availability; or",
+            "Refund the full amount paid for the damaged, wrong or missing item to your original payment method within [5–7] business days. For cash on delivery orders, we will refund by bank transfer or UPI to an account you provide.",
+          ],
+        },
+        {
+          type: "p",
+          text: "If a replacement isn't available, we will issue a full refund.",
+        },
       ],
     },
     {
-      title: "6. Dissatisfaction with Service",
-      content:
-        "Due to the subjective nature of astrological guidance, dissatisfaction with predictions or outcomes does not qualify for a refund. Our astrologers provide guidance in good faith based on their expertise.",
-    },
-    {
-      title: "7. Duplicate Payments",
-      content:
-        "If you are accidentally charged twice for the same service, please contact support immediately. Duplicate payments will be refunded in full within 5-7 business days.",
-    },
-    {
-      title: "8. Subscription Services",
+      title: "5. Cancellations",
       content: [
-        "Monthly subscriptions can be cancelled at any time from your account settings.",
-        "No refunds for partial months will be provided.",
-        "Subscription fees are charged in advance and are non-refundable.",
-        "Cancellation takes effect at the end of the current billing cycle.",
+        {
+          type: "p",
+          text: "Orders cannot be cancelled once placed. You may cancel an order free of charge before it is dispatched by contacting us at support@astrotitan.com. Custom-made and energised products cannot be cancelled in any case.",
+        },
       ],
     },
     {
-      title: "9. Processing Time",
+      title: "6. Refused or undelivered parcels",
       content: [
-        "Approved refunds are processed within 3-7 business days.",
-        "Credit card refunds depend on your bank's processing time.",
-        "You will receive email confirmation once your refund is processed.",
+        {
+          type: "p",
+          text: "If you refuse delivery, or the parcel is returned to us because of an incorrect address or because you couldn't be reached, no refund will be issued. We can re-ship the order if you pay the shipping charges again.",
+        },
       ],
     },
     {
-      title: "10. How to Request a Refund",
+      title: "7. Contact us",
       content: [
-        "Submit refund requests through your account dashboard.",
-        "Contact support at support@astrotitan.com for assistance.",
-        "Include your booking ID and reason for the refund request.",
-        "Please allow 2-3 business days for a response.",
+        {
+          type: "p",
+          text: "Email: [support@yourwebsite.com] Phone / WhatsApp: [+91-XXXXXXXXXX] Hours: [Monday–Saturday, 10 am – 7 pm IST]",
+        },
       ],
-    },
-    {
-      title: "11. Disputes & Chargebacks",
-      content:
-        "If you initiate a chargeback without first requesting a refund through our platform, your account may be suspended pending resolution. We encourage you to contact us first to resolve any issues.",
-    },
-    {
-      title: "12. Policy Updates",
-      content:
-        "AstroTitan reserves the right to modify this refund policy at any time. Changes will be posted on this page and take effect immediately.",
-    },
-    {
-      title: "13. Contact Us",
-      content: (
-        <div className="space-y-2">
-          <p>
-            For refund-related questions or to request a refund, please contact
-            our support team:
-          </p>
-          <p>
-            Email:{" "}
-            <a
-              href="mailto:support@astrotitan.com"
-              className="text-neutral-5 font-medium underline"
-            >
-              support@astrotitan.com
-            </a>
-          </p>
-          <p>
-            Support Hours: Monday to Friday, 9:00 AM - 6:00 PM (IST)
-          </p>
-        </div>
-      ),
     },
   ];
+
+  const renderBlock = (block:any, index:number) => {
+    switch (block.type) {
+      case "subheading":
+        return (
+          <h3
+            key={index}
+            className="font-Satoshi mt-5 text-base md:text-lg font-semibold text-neutral-5"
+          >
+            {block.text}
+          </h3>
+        );
+
+      case "list":
+        if (block.style === "numbered") {
+          return (
+            <ol
+              key={index}
+              className="font-GeneralSans mt-3 list-decimal space-y-2 pl-6 text-neutral-60"
+            >
+              {block.items.map((item:any, idx:number) => (
+                <li key={idx}>{item}</li>
+              ))}
+            </ol>
+          );
+        }
+        return (
+          <ul
+            key={index}
+            className="font-GeneralSans mt-3 space-y-2 text-neutral-60"
+          >
+            {block.items.map((item:any, idx:number) => (
+              <li key={idx} className="flex items-start gap-2">
+                <span className="text-primary-5 mt-1">•</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        );
+
+      case "p":
+      default:
+        return (
+          <p key={index} className="font-GeneralSans mt-3 text-neutral-60">
+            {block.text}
+          </p>
+        );
+    }
+  };
 
   return (
     <div className="py-12 md:py-20">
@@ -120,8 +163,9 @@ const RefundPolicy = () => {
             Refund Policy
           </h1>
           <p className="font-GeneralSans text-base md:text-lg max-w-2xl mx-auto mt-3 text-neutral-60">
-            Understanding our refund process for astrological consultations and
-            services.
+            This policy applies to all physical products sold on [Website Name],
+            including gemstones, rudraksha, yantras, bracelets, idols and puja
+            items. Please read it carefully before placing an order.
           </p>
         </div>
 
@@ -132,20 +176,7 @@ const RefundPolicy = () => {
               <h2 className="text-xl md:text-2xl font-Satoshi font-semibold text-neutral-5">
                 {section.title}
               </h2>
-              {Array.isArray(section.content) ? (
-                <ul className="font-GeneralSans mt-3 space-y-2 text-neutral-60">
-                  {section.content.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <span className="text-primary-5 mt-1">•</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="font-GeneralSans mt-3 text-neutral-60">
-                  {section.content}
-                </p>
-              )}
+              {section.content.map((block, idx) => renderBlock(block, idx))}
               {index < sections.length - 1 && (
                 <hr className="border border-neutral-35/50 h-px w-full my-6 xl:my-8" />
               )}

@@ -70,39 +70,9 @@ const consultationApi = baseApi.injectEndpoints({
       invalidatesTags: ["consultation"],
     }),
 
-    startCall: builder.mutation({
-      query: (data) => ({
-        url: `/consultation/call/start`,
-        method: "POST",
-        body: data,
-        credentials: "include",
-      }),
-      invalidatesTags: ["consultation"],
-    }),
-
-    acceptCall: builder.mutation({
-      query: (data) => ({
-        url: `/consultation/call/accept`,
-        method: "POST",
-        body: data,
-        credentials: "include",
-      }),
-      invalidatesTags: ["consultation"],
-    }),
-
-    rejectCall: builder.mutation({
-      query: (data) => ({
-        url: `/consultation/call/reject`,
-        method: "POST",
-        body: data,
-        credentials: "include",
-      }),
-      invalidatesTags: ["consultation"],
-    }),
-
-    endCall: builder.mutation({
-      query: (data) => ({
-        url: `/consultation/call/end`,
+    sendRescheduleRequest: builder.mutation({
+      query: ({id, data}) => ({
+        url: `/consultation/send-reschedule-request/${id}`,
         method: "POST",
         body: data,
         credentials: "include",
@@ -118,8 +88,5 @@ export const {
   useBookConsultationMutation,
   useEndConsultationSessionMutation,
   useAddReviewMutation,
-  useStartCallMutation,
-  useAcceptCallMutation,
-  useRejectCallMutation,
-  useEndCallMutation,
+  useSendRescheduleRequestMutation,
 } = consultationApi;

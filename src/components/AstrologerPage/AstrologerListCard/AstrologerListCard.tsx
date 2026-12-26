@@ -4,7 +4,6 @@ import { FaHandshake } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import type { TAstrologer } from "../../../types/astrologer.type";
 import { useState } from "react";
-import BookAstrologerModal from "../BookAstrologerModal/BookAstrologerModal";
 import { useGetMeQuery } from "../../../redux/Features/User/userApi";
 import SubscriptionWarningModal from "../SubscriptionWarningModal/SubscriptionWarningModal";
 
@@ -28,20 +27,12 @@ const AstrologerListCard = ({
     rating,
   } = astrologer;
 
-  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [isSubscriptionWarningModalOpen, setIsSubscriptionWarningModalOpen] =
     useState<boolean>(false);
   const { data } = useGetMeQuery({});
 
   const profile = data?.data?.profile || {};
 
-  const handleOpenBookingModal = () => {
-    if (profile?.isPremiumUser) {
-      setIsModalOpen(true);
-    } else {
-      setIsSubscriptionWarningModalOpen(true);
-    }
-  };
   return (
     <>
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300 p-6">
@@ -77,7 +68,7 @@ const AstrologerListCard = ({
                   </span>
                 </div>
               </div>
-              {rating !==0 && (
+              {rating !== 0 && (
                 <span className="text-sm text-gray-500">⭐ {rating}</span>
               )}
             </div>
@@ -145,13 +136,13 @@ const AstrologerListCard = ({
                 <IoEyeOutline className="w-4 h-4" />
                 Know More
               </Link>
-              <button
-                onClick={handleOpenBookingModal}
+              <Link
+                to={`/book-call/${_id}`}
                 className="flex items-center gap-2 px-5 py-2 text-sm font-medium text-white bg-primary-5 rounded-lg hover:bg-primary-10] transition-colors shadow-sm"
               >
                 <FaHandshake className="w-4 h-4" />
                 Consult Now
-              </button>
+              </Link>
             </div>
           )}
         </div>
@@ -160,11 +151,6 @@ const AstrologerListCard = ({
       <SubscriptionWarningModal
         isSubscriptionWarningModalOpen={isSubscriptionWarningModalOpen}
         setIsSubscriptionWarningModalOpen={setIsSubscriptionWarningModalOpen}
-      />
-      <BookAstrologerModal
-        isModalOpen={isModalOpen}
-        setIsModalOpen={setIsModalOpen}
-        astrologerId={_id as string}
       />
     </>
   );

@@ -30,6 +30,7 @@ import Chat from "../pages/Chat/Chat";
 import PaymentSuccess from "../pages/PaymentSuccess/PaymentSuccess";
 import RateAstrologer from "../pages/RateAstrologer/RateAstrologer";
 import RaiseQuery from "../components/MyProfilePage/RaiseQuery/RaiseQuery";
+import BookAstrologer from "../pages/BookAstrologer/BookAstrologer";
 
 export const router = createBrowserRouter([
   {
@@ -72,6 +73,10 @@ export const router = createBrowserRouter([
       {
         path: "/astrologer/:id",
         element: <AstrologerDetails />,
+      },
+      {
+        path: "/book-call/:id",
+        element: <BookAstrologer />,
       },
       {
         path: "/blogs",

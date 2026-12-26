@@ -2,7 +2,6 @@ import { Link, useLocation } from "react-router-dom";
 import { ICONS, IMAGES } from "../../../assets";
 import Container from "../../Reusable/Container/Container";
 import Button from "../../Reusable/Button/Button";
-import { navLinks } from "./navlinks";
 import HamburgerMenu from "./HamburgerMenu";
 import Modal from "../../Reusable/Modal/Modal";
 import Login from "../../AuthComponents/Login/Login";
@@ -150,6 +149,20 @@ const Navbar = () => {
 
   const { heading, description } = getModalContent();
 
+ const navLinks = [
+    {
+        label: "Home",
+        path: "/",
+    },
+    {
+        label: "About Us",
+        path: "/about-us",
+    },
+    {
+        label: "Blogs",
+        path: "/blogs",
+    },
+];
   return (
     <>
       <div className="py-6 bg-white/90 border-b border-neutral-10/15 font-Satoshi sticky top-0 z-50 backdrop-blur-md">
